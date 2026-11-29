@@ -221,3 +221,6 @@ footer.foot a{color:#D9D2C4;text-decoration:none;margin-right:16px}
 .rev figcaption span{color:#D9D2C4}
 .rev-empty{align-items:flex-start;max-width:560px}
 .rev-empty p{margin:0;color:#D9D2C4}
+.rev blockquote{font-size:19px}
+.rev-cta{justify-content:center;align-items:flex-start;background:transparent;border-style:dashed}
+.rev-cta p{margin:0;color:#D9D2C4}
