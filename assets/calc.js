@@ -132,6 +132,20 @@
     run();
 
     const form = document.querySelector('form.report-form');
+    if (CFG.zoho && CFG.zoho.action) {
+      // Envío a Zoho CRM (Web-to-Lead) en un iframe oculto: el visitante no sale de la página.
+      const frame = document.createElement('iframe');
+      frame.name = 'zoho-frame'; frame.hidden = true; frame.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(frame);
+      form.action = CFG.zoho.action; form.method = 'POST'; form.target = 'zoho-frame';
+      form.acceptCharset = 'UTF-8';
+      const hidden = { xnQsjsdp: CFG.zoho.xnQsjsdp, xmIwtLD: CFG.zoho.xmIwtLD, actionType: CFG.zoho.actionType,
+        returnURL: CFG.zoho.returnURL, zc_gad: '', aG9uZXlwb3Q: '', 'First Name': '', 'Last Name': '',
+        Email: '', Phone: '', Description: '' };
+      Object.entries(hidden).forEach(([n, v]) => {
+        const i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = v || ''; form.appendChild(i);
+      });
+    }
     const err = form.querySelector('.err');
     const ok = form.querySelector('.ok');
     form.addEventListener('input', () => { err.textContent = ''; });
@@ -154,7 +168,7 @@
         form.querySelector('[name="First Name"]').value = parts[0];
         form.querySelector('[name="Last Name"]').value = parts.length > 1 ? parts.slice(1).join(' ') : parts[0];
         form.querySelector('[name="Email"]').value = email;
-        form.querySelector('[name="Mobile"]').value = phone;
+        form.querySelector('[name="Phone"]').value = phone;
         form.querySelector('[name="Description"]').value = summary;
         ok.innerHTML = L.okSent.replace('{email}', email.replace(/[<>&"]/g, ''));
         ok.style.display = 'block';

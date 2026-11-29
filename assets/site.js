@@ -45,7 +45,7 @@
     dlg.addEventListener('click', e => { if (e.target === dlg || e.target.tagName === 'FIGURE') dlg.close(); });
   }
 
-  const form = document.querySelector('form.lead-form');
+  const form = document.querySelector('form.lead-form:not(.report-form)');
   if (form) {
     const err = form.querySelector('.err');
     const ok = form.querySelector('.ok');
