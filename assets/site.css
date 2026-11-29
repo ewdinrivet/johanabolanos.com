@@ -224,3 +224,14 @@ footer.foot a{color:#D9D2C4;text-decoration:none;margin-right:16px}
 .rev blockquote{font-size:19px}
 .rev-cta{justify-content:center;align-items:flex-start;background:transparent;border-style:dashed}
 .rev-cta p{margin:0;color:#D9D2C4}
+/* Reseñas: 3 visibles, el resto plegado */
+.rev-more{margin-top:20px}
+.rev-more summary{cursor:pointer;color:var(--sand);font-weight:600;display:inline-flex;align-items:center;min-height:44px;list-style:none}
+.rev-more summary::-webkit-details-marker{display:none}
+.rev-more summary::after{content:"＋";margin-left:8px}
+.rev-more[open] summary::after{content:"－"}
+.rev-more .rev-grid{margin-top:14px}
+.rev-invite{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(201,169,110,.25)}
+.rev-invite p{margin:0;color:#D9D2C4}
+/* Celular: foto más pequeña para que título y botón se vean en la primera pantalla */
+@media(max-width:600px){.hero .arch{width:min(52%,200px);margin-top:0}.hero.band{padding-top:28px}}
