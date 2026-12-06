@@ -235,3 +235,6 @@ footer.foot a{color:#D9D2C4;text-decoration:none;margin-right:16px}
 .rev-invite p{margin:0;color:#D9D2C4}
 /* Celular: foto más pequeña para que título y botón se vean en la primera pantalla */
 @media(max-width:600px){.hero .arch{width:min(52%,200px);margin-top:0}.hero.band{padding-top:28px}}
+/* Fuentes al final de los artículos */
+.sources{font-size:14px;color:var(--muted);padding-left:20px;margin-top:8px}
+.sources li{margin:4px 0;overflow-wrap:anywhere}
