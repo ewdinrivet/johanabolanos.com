@@ -54,6 +54,10 @@
 
   const form = document.querySelector('form.lead-form:not(.report-form)');
   if (form) {
+    document.querySelectorAll('.paths a[data-obj]').forEach(a => a.addEventListener('click', () => {
+      const s = form.querySelector('select[name="objetivo"]');
+      if (s) s.value = a.dataset.obj;
+    }));
     const err = form.querySelector('.err');
     const ok = form.querySelector('.ok');
     form.addEventListener('input', () => { err.textContent = ''; });
@@ -65,6 +69,10 @@
       if (!name || !goal) { err.textContent = form.dataset.err; return; }
       const parts = [form.dataset.hello + ' ' + name + '.', form.dataset.goal + ' ' + goal + '.'];
       const zona = (d.get('zona') || '').toString().trim();
+      const bud = (d.get('presupuesto') || '').toString();
+      const when = (d.get('plazo') || '').toString();
+      if (bud) parts.push(form.dataset.budget + ' ' + bud + '.');
+      if (when) parts.push(form.dataset.when + ' ' + when + '.');
       const msg = (d.get('mensaje') || '').toString().trim();
       if (zona) parts.push(form.dataset.zone + ' ' + zona + '.');
       if (msg) parts.push(msg);

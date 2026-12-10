@@ -238,3 +238,21 @@ footer.foot a{color:#D9D2C4;text-decoration:none;margin-right:16px}
 /* Fuentes al final de los artículos */
 .sources{font-size:14px;color:var(--muted);padding-left:20px;margin-top:8px}
 .sources li{margin:4px 0;overflow-wrap:anywhere}
+
+/* ajustes dic 2026: CTA en el menú, rutas en el hero, preguntas frecuentes, formulario */
+.nav-cta{margin-left:auto;background:var(--sand);color:#1E2A3A;text-decoration:none;font-weight:600;font-size:14px;border-radius:999px;padding:0 16px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+.nav-cta:hover{filter:brightness(1.05)}
+.paths{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.paths a{color:var(--ivory);text-decoration:none;font-size:14px;border:1px solid rgba(201,169,110,.55);border-radius:999px;padding:0 14px;min-height:40px;display:inline-flex;align-items:center}
+.paths a:hover{background:rgba(201,169,110,.15);color:var(--sand)}
+.faq{margin-top:30px;display:grid;gap:12px;max-width:880px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 20px}
+.faq summary{cursor:pointer;list-style:none;font-weight:600;font-size:17px;padding:16px 0;min-height:48px;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--sandtxt);flex:none}
+.faq details[open] summary::after{content:"－"}
+.faq details p{margin:0 0 18px;color:var(--muted)}
+.faq details a{color:var(--sandtxt);font-weight:600}
+.lead-form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){.nav-cta{font-size:13px;padding:0 12px;min-height:38px}}
+@media(max-width:420px){.nav-cta{display:none}.lead-form .two{grid-template-columns:1fr}}
