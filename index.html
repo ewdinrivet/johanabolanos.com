@@ -115,17 +115,20 @@
  <a href="https://www.facebook.com/share/1A7pJb3Ej2/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg><span>Facebook<small>Johana Bolaños</small></span></a>
  <div><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Bogotá, Colombia<small>Atención con cita previa</small></span></div>
 </div></div>
- <form class="lead-form" novalidate data-err="Escribe tu nombre y elige qué necesitas." data-hello="Hola Johana, soy" data-goal="Quiero" data-budget="Presupuesto:" data-when="Plazo:" data-zone="Zona o inmueble:">
+ <form class="lead-form" novalidate data-desc="Contacto desde la web (inicio)" data-labels="Quiere|Zona o inmueble|Presupuesto|Plazo|Mensaje|Idioma: español" data-zoho='{"action": "https://crm.zoho.com/crm/WebToLeadForm", "xnQsjsdp": "16ab71ee3647528a31ec7ebdf6ab019c6d5bf6d1eb6a4cc1dc8a2d9f03817bbf", "xmIwtLD": "b7ced116056a6d063fa0dc86e80c21483eaca8d35a82a497945913f59f54d07a4be6134e1f486b8e1ec292f0134547b1", "actionType": "TGVhZHM=", "returnURL": "https://johanabolanos.com/gracias"}' data-err="Escribe tu nombre, tu celular y elige qué necesitas, y acepta la política de datos." data-hello="Hola Johana, soy" data-goal="Quiero" data-budget="Presupuesto:" data-when="Plazo:" data-zone="Zona o inmueble:">
  <h3 style="font-size:24px">Cuéntame qué necesitas</h3>
  <label>Nombre<input name="nombre" autocomplete="name" placeholder="Tu nombre"></label>
+ <label>Celular (WhatsApp)<input name="telefono" type="tel" autocomplete="tel" placeholder="+57 300 000 0000"></label>
  <label>¿Qué quieres hacer?<select name="objetivo"><option value="">Elige una opción</option><option value="vender mi inmueble">Vender mi inmueble</option><option value="comprar vivienda">Comprar vivienda</option><option value="comprar desde el exterior">Comprar desde el exterior</option><option value="recibir mi informe financiero">Recibir mi informe financiero</option></select></label>
  <label>Zona o inmueble de interés<input name="zona" placeholder="Ej.: Cedritos, Allegro Reservado"></label>
  <div class="two"><label>Presupuesto aproximado<select name="presupuesto"><option value="">—</option><option>Aún no lo sé</option><option>Hasta $300 millones</option><option>$300 a $500 millones</option><option>$500 a $800 millones</option><option>Más de $800 millones</option></select></label><label>¿Para cuándo?<select name="plazo"><option value="">—</option><option>Lo antes posible</option><option>En 1 a 3 meses</option><option>En 3 a 6 meses</option><option>Solo estoy explorando</option></select></label></div>
  <label>Mensaje<textarea name="mensaje" placeholder="Cuéntame un poco más"></textarea></label>
+ <label style="position:absolute;left:-9999px" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+ <label class="chk"><input type="checkbox" name="consent"><span>Autorizo el tratamiento de mis datos personales según la <a href="politica-de-datos.html" target="_blank">política de tratamiento de datos</a>.</span></label>
  <p class="err" role="alert"></p>
  <button class="btn btn-navy" type="submit">Enviar por WhatsApp</button>
  <div class="ok">Listo. Si WhatsApp no se abrió solo, <a href="#" target="_blank" rel="noopener">toca aquí para enviar tu mensaje</a>.</div>
- <p class="fine">Tu mensaje se envía por WhatsApp; no guardamos tus datos en esta página.</p>
+ <p class="fine">Guardamos tus datos solo para responderte, según la política de datos. Después se abre WhatsApp para que me escribas.</p>
 </form>
 </div></section>
 </main>
