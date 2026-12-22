@@ -40,7 +40,7 @@
       const plazo = num($('h-plazo'));
       const tasa = num($('h-tasa'));
       const ref = CFG.rates[tipo];
-      $('h-ref').textContent = L.refText.replace('{min}', pct(ref.min, 2)).replace('{max}', pct(ref.max, 2)).replace('{date}', CFG.rates.date);
+      $('h-ref').textContent = L.refText.replace('{min}', pct(ref.min, 2)).replace('{max}', pct(ref.max, 2)).replace('{avg}', pct(ref.default, 2)).replace('{date}', CFG.rates.date);
       const minIni = tipo === 'vis' ? 20 : 30;
       const warn = [];
       if (ini < minIni) warn.push(L.warnIni.replace('{p}', minIni));
@@ -125,6 +125,16 @@
     };
 
     const run = kind === 'hipo' ? calcHipo : calcInv;
+    // Al cambiar entre VIS y No VIS se carga el promedio de ese tipo, salvo que el visitante haya escrito su propia tasa.
+    const tipoSel = $('h-tipo');
+    if (tipoSel) {
+      let ownRate = false;
+      $('h-tasa').addEventListener('input', () => { ownRate = true; });
+      root.querySelectorAll('[data-rate]').forEach(b => b.addEventListener('click', () => { ownRate = false; }));
+      tipoSel.addEventListener('input', () => {
+        if (!ownRate) $('h-tasa').value = String(CFG.rates[tipoSel.value].default).replace('.', L.dec);
+      });
+    }
     root.querySelectorAll('input,select').forEach(el => el.addEventListener('input', run));
     root.querySelectorAll('[data-rate]').forEach(b => b.addEventListener('click', () => {
       const t = $('h-tipo').value; $('h-tasa').value = String(CFG.rates[t][b.dataset.rate]).replace('.', L.dec); run();
