@@ -23,7 +23,7 @@
     filters.forEach(f => f.addEventListener('click', () => {
       filters.forEach(x => x.setAttribute('aria-pressed', x === f ? 'true' : 'false'));
       const c = f.dataset.cat;
-      items.forEach(b => { b.hidden = !(c === 'all' || b.dataset.cat === c); });
+      items.forEach(b => { b.hidden = !(c === 'all' || b.dataset.cat.split(' ').includes(c)); });
     }));
     const dlg = document.querySelector('dialog.lb');
     const img = dlg.querySelector('img');
