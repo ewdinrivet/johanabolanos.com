@@ -66,7 +66,9 @@
       const d = new FormData(form);
       const name = (d.get('nombre') || '').toString().trim();
       const goal = (d.get('objetivo') || '').toString();
-      if (!name || !goal) { err.textContent = form.dataset.err; return; }
+      const tel = (d.get('telefono') || '').toString().trim();
+      const zcfg = form.dataset.zoho ? JSON.parse(form.dataset.zoho) : null;
+      if (!name || !goal || (zcfg && (!/^\+?[\d\s()-]{7,}$/.test(tel) || !d.get('consent')))) { err.textContent = form.dataset.err; return; }
       const parts = [form.dataset.hello + ' ' + name + '.', form.dataset.goal + ' ' + goal + '.'];
       const zona = (d.get('zona') || '').toString().trim();
       const bud = (d.get('presupuesto') || '').toString();
@@ -76,6 +78,21 @@
       const msg = (d.get('mensaje') || '').toString().trim();
       if (zona) parts.push(form.dataset.zone + ' ' + zona + '.');
       if (msg) parts.push(msg);
+      if (zcfg && !d.get('website')) {
+        // Guarda el contacto en Zoho CRM (Web-to-Lead) en un iframe oculto y luego abre WhatsApp.
+        let frame = document.querySelector('iframe[name=zoho-home]');
+        if (!frame) { frame = document.createElement('iframe'); frame.name = 'zoho-home'; frame.hidden = true; frame.setAttribute('aria-hidden', 'true'); document.body.appendChild(frame); }
+        const lb = (form.dataset.labels || '').split('|');
+        const desc = [form.dataset.desc, lb[0] + ': ' + goal, zona && lb[1] + ': ' + zona, bud && lb[2] + ': ' + bud, when && lb[3] + ': ' + when, msg && lb[4] + ': ' + msg, lb[5]].filter(Boolean).join('\n');
+        const np = name.split(/\s+/);
+        const z = document.createElement('form');
+        z.action = zcfg.action; z.method = 'POST'; z.target = 'zoho-home'; z.acceptCharset = 'UTF-8'; z.hidden = true;
+        const fields = { xnQsjsdp: zcfg.xnQsjsdp, xmIwtLD: zcfg.xmIwtLD, actionType: zcfg.actionType, returnURL: zcfg.returnURL,
+          zc_gad: '', aG9uZXlwb3Q: '', 'First Name': np[0], 'Last Name': np.length > 1 ? np.slice(1).join(' ') : np[0],
+          Phone: tel, Description: desc };
+        Object.entries(fields).forEach(([n, v]) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = v || ''; z.appendChild(i); });
+        document.body.appendChild(z); z.submit(); setTimeout(() => z.remove(), 3000);
+      }
       const url = 'https://wa.me/573124066324?text=' + encodeURIComponent(parts.join(' '));
       const a = ok.querySelector('a');
       a.href = url;
