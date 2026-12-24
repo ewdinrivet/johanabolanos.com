@@ -156,7 +156,7 @@
       form.acceptCharset = 'UTF-8';
       const hidden = { xnQsjsdp: CFG.zoho.xnQsjsdp, xmIwtLD: CFG.zoho.xmIwtLD, actionType: CFG.zoho.actionType,
         returnURL: CFG.zoho.returnURL, zc_gad: '', aG9uZXlwb3Q: '', 'First Name': '', 'Last Name': '',
-        Email: '', Phone: '', Description: '' };
+        Email: '', Phone: '', 'Lead Source': 'Calculadora web', Description: '' };
       Object.entries(hidden).forEach(([n, v]) => {
         const i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = v || ''; form.appendChild(i);
       });
