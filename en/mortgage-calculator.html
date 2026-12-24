@@ -13,11 +13,13 @@
 <meta property="og:title" content="Mortgage calculator for Colombia | Johana Bolaños">
 <meta property="og:description" content="Estimate your monthly home loan payment, down payment, closing costs and recommended income, with reference rates from Colombia&#x27;s Financial Superintendency.">
 <meta property="og:url" content="https://johanabolanos.com/en/mortgage-calculator">
-<meta property="og:image" content="https://johanabolanos.com/assets/img/johana.webp">
+<meta property="og:image" content="https://johanabolanos.com/assets/img/portada-en.jpg">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1E2A3A">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
@@ -27,7 +29,7 @@
 <body>
 <header class="top">
  <nav class="nav" aria-label="Principal">
-  <a class="brand" href="../en/index.html"><b>Johana Bolaños</b><span>REAL ESTATE ADVISOR</span></a>
+  <a class="brand" href="../en/index.html"><img src="../assets/img/puerta.svg" alt="" width="36" height="44"><span class="bt"><b>Johana Bolaños</b><span>REAL ESTATE INVESTMENTS</span></span></a>
   <div class="links" id="menu"><a href="../en/index.html#inmuebles">Properties</a><a href="../en/index.html#servicios">Services</a><a href="../en/mortgage-calculator.html" aria-current="page">Calculators</a><a href="../en/index.html#johana">About</a><a href="../en/blog.html">Blog</a><a href="../en/index.html#contacto">Contact</a><a class="lang" href="../calculadora-credito-hipotecario.html" hreflang="es">Español</a></div>
   <a class="nav-cta" href="https://wa.me/573124066324?text=Hi%20Johana%2C%20I%27d%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener">Book a consultation</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">☰</button>
@@ -46,7 +48,7 @@
  <label for="h-tasa">Effective annual rate (%)<input id="h-tasa" type="text" inputmode="decimal" value="15.43" ></label>
  <div class="chips"><button type="button" data-rate="min">Lowest reported rate</button><button type="button" data-rate="max">Highest reported rate</button></div>
  <p class="refnote" id="h-ref"></p></div>
- <div class="calc-out"><div class="res" id="h-out" aria-live="polite"></div><p class="warn" id="h-warn"></p>
+ <div class="calc-out"><div class="res" id="h-out" aria-live="polite"></div><p class="warn" id="h-warn"></p><a class="btn btn-line" id="calc-wa" data-intro="Hi Johana, I ran this simulation on your website and I'd like to review it with you:" href="https://wa.me/573124066324" target="_blank" rel="noopener">Send these figures by WhatsApp</a>
   <form class="lead-form report-form" novalidate>
  <h3 style="font-size:24px">Get the full report by email</h3>
  <p class="place" style="margin:0">We'll send you the details of this simulation and, if you'd like, help you review it with your real figures.</p>
@@ -65,7 +67,7 @@
 <script type="application/json" id="calc-i18n">{"locale": "en-US", "dec": ".", "years": "years", "yearShort": "yr", "precio": "Property price", "refText": "Financial Superintendency reference (peso loans, 15–20 years, as of {date}): between {min} and {max} effective annual rate. Average: {avg}. The lowest is from Fondo Nacional del Ahorro, for its members.", "refShort": "Superintendency reference rates as of", "warnIni": "As a general rule, Colombian banks require at least a {p}% down payment; with less, the loan may not be approved.", "warnRate": "Check the rate: it's outside the range banks currently report.", "cuota": "Estimated monthly payment", "prestamo": "Loan amount", "inicial": "Down payment", "gastos": "Estimated closing costs", "efectivo": "Cash needed to close", "ingreso": "Recommended household income", "intereses": "Total interest over the term", "tasaMes": "Equivalent monthly rate", "tipoLbl": "Home type", "iniLbl": "Down payment", "plazoLbl": "Term", "tasaLbl": "Rate", "mailTitleH": "Mortgage simulation", "mailTitleI": "Real estate investment simulation", "netaLbl": "Net annual yield", "brutaLbl": "Gross annual yield", "flujoMes": "Monthly cash flow", "efectivoInv": "Your own cash invested", "cocLbl": "Cash-on-cash return (annual)", "v5Lbl": "Estimated value in 5 years", "patrimonio5": "Equity in 5 years (value minus debt)", "retorno5": "Estimated total gain in 5 years", "payback": "Payback period", "noPayback": "Not recovered from cash flow", "arriendoLbl": "Monthly rent", "finLbl": "Financing", "warnNeg": "Heads up: with these assumptions the rent doesn't cover expenses and the loan payment; you'd need to add money every month.", "errName": "Please enter your name.", "errPhone": "Please enter a valid phone number.", "errEmail": "Please enter a valid email.", "errConsent": "Please authorize the processing of your data.", "okSent": "Thank you. We've sent your report to <b>{email}</b>. If you don't see it in a few minutes, check your spam folder.", "okWa": "Thank you. To get your report, send us your simulation on WhatsApp:", "okWaLink": "send my simulation", "waIntro": "Hi Johana, I'm {n} and I'd like the report for this simulation:", "waContact": "My details:"}</script>
 <script type="application/json" id="calc-cfg">{"rates": {"date": "December 11, 2026", "novis": {"min": 12.36, "max": 15.75, "default": 15.43}, "vis": {"min": 11.29, "max": 15.25, "default": 14.48}}, "closing": 2.5, "wa": "573124066324", "zoho": {"action": "https://crm.zoho.com/crm/WebToLeadForm", "xnQsjsdp": "16ab71ee3647528a31ec7ebdf6ab019c6d5bf6d1eb6a4cc1dc8a2d9f03817bbf", "xmIwtLD": "b7ced116056a6d063fa0dc86e80c21483eaca8d35a82a497945913f59f54d07a4be6134e1f486b8e1ec292f0134547b1", "actionType": "TGVhZHM=", "returnURL": "https://johanabolanos.com/gracias"}}</script>
 <footer class="foot"><div class="wrap">
- <div><b style="color:#F7F4EE;font-family:'Cormorant Garamond',serif;font-size:20px">Johana Bolaños</b><br>Real estate advisor · Bogotá, Colombia<br>
+ <div><div class="brand fbrand"><img src="../assets/img/puerta.svg" alt="" width="46" height="56"><span class="bt"><b>Johana Bolaños</b><span>REAL ESTATE INVESTMENTS</span></span></div>Bogotá, Colombia<br>
  <a href="https://www.instagram.com/johanabolanos.inmo/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@johanabolanos.inmo" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/share/1A7pJb3Ej2/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a><a href="../en/blog.html">Blog</a><br>
  <a href="../en/mortgage-calculator.html">Mortgage calculator</a><a href="../en/investment-calculator.html">Investment calculator</a><a href="../en/privacy-policy.html">Privacy policy</a></div>
  <div style="max-width:520px">© 2026 Johana Bolaños. Property details are subject to verification. Blog articles are general guidance and do not replace advice from a lawyer or accountant for your specific case.</div>

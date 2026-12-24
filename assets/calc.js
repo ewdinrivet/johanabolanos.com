@@ -124,7 +124,12 @@
       ].join('\n');
     };
 
-    const run = kind === 'hipo' ? calcHipo : calcInv;
+    // Botón de WhatsApp: lleva las cifras de la simulación ya escritas.
+    const waBtn = $('calc-wa');
+    const run = () => {
+      (kind === 'hipo' ? calcHipo : calcInv)();
+      if (waBtn) waBtn.href = 'https://wa.me/' + CFG.wa + '?text=' + encodeURIComponent(waBtn.dataset.intro + '\n\n' + summary);
+    };
     // Al cambiar entre VIS y No VIS se carga el promedio de ese tipo, salvo que el visitante haya escrito su propia tasa.
     const tipoSel = $('h-tipo');
     if (tipoSel) {

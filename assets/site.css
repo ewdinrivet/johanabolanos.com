@@ -33,9 +33,10 @@ a:focus-visible,.btn:focus-visible,button:focus-visible,input:focus-visible,sele
 /* header */
 header.top{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--ivory);border-bottom:1px solid rgba(201,169,110,.25)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px max(5vw,18px);max-width:1280px;margin:0 auto}
-.brand{text-decoration:none;line-height:1.1;flex:none}
+.brand{text-decoration:none;line-height:1.1;flex:none;display:flex;align-items:center;gap:11px}
+.brand img{height:44px;width:auto}
 .brand b{display:block;font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600}
-.brand span{font-size:11.5px;color:var(--sand);letter-spacing:.08em}
+.brand .bt>span{display:block;font-size:11px;color:var(--sand);letter-spacing:.08em;white-space:nowrap}
 .links{display:flex;gap:20px;font-size:14px;align-items:center;flex-wrap:wrap}
 .links a{text-decoration:none;opacity:.86}.links a:hover,.links a[aria-current]{opacity:1;color:var(--sand)}
 .lang{border:1px solid rgba(201,169,110,.5);border-radius:999px;padding:5px 12px;font-size:13px;text-decoration:none;color:var(--sand);white-space:nowrap}
@@ -259,3 +260,23 @@ footer.foot a{color:#D9D2C4;text-decoration:none;margin-right:16px}
 .lead-form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:900px){.nav-cta{font-size:13px;padding:0 12px;min-height:38px}}
 @media(max-width:420px){.nav-cta{display:none}.lead-form .two{grid-template-columns:1fr}}
+
+/* logo Puerta en el pie, webinar */
+.web-band[hidden]{display:none}
+.fbrand{color:var(--ivory);margin-bottom:12px}.fbrand img{height:56px}
+.web-band{background:var(--navy);color:var(--ivory)}
+.web-band .kicker{color:var(--sand)}.web-band .lead{color:#D9D2C4}
+.web-band .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,5vw,64px);align-items:center}
+.when{border:1px solid rgba(201,169,110,.45);border-radius:16px;padding:24px;display:grid;gap:4px;color:#D9D2C4;font-size:15px}
+.when b{font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:600;line-height:1.1;color:var(--sand)}
+.when span{color:var(--ivory);font-weight:600}
+.web-hero .wrap{align-items:start}
+.web-hero .when{margin-top:28px;max-width:420px}
+@media(max-width:900px){.web-band .wrap{grid-template-columns:minmax(0,1fr)}}
+/* El menú tiene un enlace más y el logo ocupa más ancho: se pliega antes */
+@media(max-width:1240px){
+ .menu-btn{display:block}
+ .links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);flex-direction:column;align-items:flex-start;padding:16px max(5vw,18px) 22px;gap:14px;font-size:16px;border-bottom:1px solid rgba(201,169,110,.25)}
+ .links.open{display:flex}
+}
+@media(max-width:480px){.brand{gap:9px}.brand img{height:40px}.brand b{font-size:21px}.brand .bt>span{font-size:9.5px}.fbrand img{height:52px}}

@@ -84,3 +84,8 @@
     });
   }
 }
+/* La banda del webinar se oculta sola cuando pasa la fecha. */
+{
+  const w = document.querySelector('.web-band[data-until]');
+  if (w && Date.now() > Date.parse(w.dataset.until)) w.hidden = true;
+}
