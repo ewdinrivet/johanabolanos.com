@@ -29,7 +29,7 @@
       z.action = Z.action; z.method = 'POST'; z.target = 'zoho-webinar'; z.acceptCharset = 'UTF-8'; z.hidden = true;
       const fields = { xnQsjsdp: Z.xnQsjsdp, xmIwtLD: Z.xmIwtLD, actionType: Z.actionType, returnURL: Z.returnURL,
         zc_gad: '', aG9uZXlwb3Q: '', 'First Name': parts[0], 'Last Name': parts.length > 1 ? parts.slice(1).join(' ') : parts[0],
-        Email: email, Phone: phone, Description: 'Inscripción webinar\nTema: Cómo comprar bien un inmueble\nFecha: 10 de febrero de 2027, 7:00 p. m. (hora de Colombia)' };
+        Email: email, Phone: phone, 'Lead Source': 'Webinar', Description: 'Inscripción webinar\nTema: Cómo comprar bien un inmueble\nFecha: 10 de febrero de 2027, 7:00 p. m. (hora de Colombia)' };
       Object.entries(fields).forEach(([n, v]) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = v || ''; z.appendChild(i); });
       document.body.appendChild(z); z.submit();
       form.innerHTML = '<div role="status" tabindex="-1" style="display:grid;gap:14px"><h2 style="font-size:28px">Recibimos tu inscripción</h2><p style="margin:0">Nos vemos el miércoles 10 de febrero a las 7:00 p. m., hora de Colombia. Te enviaremos el enlace antes de la sesión.</p><a class="btn btn-navy" href="' + cal + '" target="_blank" rel="noopener">Agregar a Google Calendar</a></div>';
